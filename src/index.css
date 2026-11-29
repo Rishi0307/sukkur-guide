@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indus-50: #eef7f8;
+  --color-indus-100: #d4ecef;
+  --color-indus-500: #0f7c8c;
+  --color-indus-600: #0b6572;
+  --color-indus-700: #094f59;
+  --color-sand-50: #fbf7ef;
+  --color-sand-100: #f4ead6;
+  --color-sand-500: #c8913a;
+}
+
+body {
+  @apply bg-sand-50 text-slate-800 antialiased;
+}
