@@ -7,6 +7,7 @@ const links = [
   { to: '/map', label: 'Map' },
   { to: '/planner', label: 'Trip Planner' },
   { to: '/coming-soon', label: 'Bookings' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function Navbar() {

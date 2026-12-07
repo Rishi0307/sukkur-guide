@@ -1,8 +1,5 @@
 import { Link } from 'react-router-dom'
-
-// Fill these in when the team has an updates channel. Empty = button hidden.
-const WHATSAPP_NUMBER = '' // e.g. '923001234567' (country code, no + or spaces)
-const EMAIL = '' // e.g. 'team@example.com'
+import { WHATSAPP_NUMBER, EMAIL } from '../data/contact.js'
 
 export default function ComingSoon() {
   return (
