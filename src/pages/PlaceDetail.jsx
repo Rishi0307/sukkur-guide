@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import PlaceImage from '../components/PlaceImage.jsx'
 import MapView from '../components/MapView.jsx'
-import { getPlace, getCategory, navigateUrl, distanceKm, CITY_CENTRE } from '../data/places.js'
+import { getPlace, getCategory, navigateUrl, whatsappUrl, distanceKm, CITY_CENTRE } from '../data/places.js'
 
 export default function PlaceDetail() {
   const { id } = useParams()
@@ -46,6 +46,16 @@ export default function PlaceDetail() {
         >
           🧭 Navigate
         </a>
+        {place.whatsapp && (
+          <a
+            href={whatsappUrl(place)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 min-w-[140px] text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-3 rounded-xl"
+          >
+            💬 {place.category === 'Stay' ? 'Book a room' : 'Book a table'}
+          </a>
+        )}
         {place.phone && (
           <a
             href={`tel:${place.phone}`}

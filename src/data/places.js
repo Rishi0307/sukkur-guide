@@ -365,7 +365,8 @@ export const places = [
     lat: 27.7387113, lng: 68.8150344,
     placeId: 'ChIJQ7LqQFQrNDkR4369R06EFec',
     description: 'A restaurant on the city’s outskirts, convenient for travellers on the bypass. Confirm hours before you go.',
-    phone: '',
+    phone: '+92 300 2986698',
+    whatsapp: '923002986698', // country code, no + or spaces
   },
   {
     id: 'sajjad-restaurant',
@@ -376,7 +377,8 @@ export const places = [
     lat: 27.7453422, lng: 68.810973,
     placeId: 'ChIJQwy6q9TVNTkRLdDbhN_WkEA',
     description: 'A restaurant on the outskirts of Sukkur, a common stop for road travellers. Confirm hours before you go.',
-    phone: '',
+    phone: '+92 333 2228111',
+    whatsapp: '923332228111', // country code, no + or spaces
   },
   {
     id: 'hilltop-bbq',
@@ -431,7 +433,8 @@ export const places = [
     lat: 27.7163781, lng: 68.8142095,
     placeId: 'ChIJ9Z9c6nTVNTkRTK1yuFRm72I',
     description: 'A hotel in Sukkur for visitors staying overnight. Call to confirm rates and availability.',
-    phone: '',
+    phone: '+92 334 2942444',
+    whatsapp: '923342942444', // country code, no + or spaces
   },
   {
     id: 'hotel-one-university',
@@ -464,6 +467,16 @@ export function getCategory(key) {
 
 export function getPlace(id) {
   return places.find((p) => p.id === id)
+}
+
+// WhatsApp link for booking (only for places that have a whatsapp number)
+export function bookingMessage(place) {
+  const what = place.category === 'Stay' ? 'book a room' : 'book a table'
+  return `Assalam o Alaikum, I found you on Indus Explorer and would like to ${what}.`
+}
+
+export function whatsappUrl(place) {
+  return `https://wa.me/${place.whatsapp}?text=${encodeURIComponent(bookingMessage(place))}`
 }
 
 export function navigateUrl(place) {
