@@ -6,6 +6,7 @@ import { getPlace, getCategory, navigateUrl } from '../data/places.js'
 import { useAuth } from '../auth.jsx'
 
 const PRICE = 300
+const DAY_OPTIONS = [2, 3, 5]
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const HOT_MONTHS = ['April', 'May', 'June', 'July', 'August', 'September']
 const INTERESTS = [
@@ -38,7 +39,10 @@ export default function Planner() {
   const { user } = useAuth()
   const k = (name) => `${name}_${user.email}` // each account has its own plans and credits
   const [form, setForm] = useState(() =>
-    store.get(k('ie_form'), { days: 2, interests: ['heritage', 'food'], group: 'friends', month: MONTHS[new Date().getMonth()], budget: 'medium' }),
+    (() => {
+      const f = store.get(k('ie_form'), { days: 2, interests: ['heritage', 'food'], group: 'friends', month: MONTHS[new Date().getMonth()], budget: 'medium' })
+      return DAY_OPTIONS.includes(f.days) ? f : { ...f, days: 2 } // older saved forms may still say 1 day
+    })(),
   )
   const [credits, setCredits] = useState(() => store.get(k('ie_credits'), 0))
   const [saved, setSaved] = useState(() => store.get(k('ie_plan'), null)) // { plan, preview, form }
@@ -122,7 +126,7 @@ export default function Planner() {
           <div>
             <p className="font-medium text-slate-800">How many days?</p>
             <div className="mt-2 flex gap-2">
-              {[1, 2, 3].map((d) => (
+              {DAY_OPTIONS.map((d) => (
                 <button type="button" key={d} className={pill(form.days === d)} onClick={() => update('days', d)}>
                   {d} day{d > 1 ? 's' : ''}
                 </button>

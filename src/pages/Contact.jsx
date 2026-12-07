@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import {
   EMAIL, TEAM_NAME, ORGANISATION, LOCATION,
   whatsappLink, emailLink, prettyNumber,
@@ -86,10 +85,6 @@ export default function Contact() {
         </p>
         <p className="mt-2 text-sm text-slate-500">📍 {LOCATION}</p>
       </section>
-
-      <p className="mt-6 text-sm text-slate-500">
-        Looking for table bookings? <Link to="/coming-soon" className="text-indus-600 underline">They are coming soon</Link>.
-      </p>
     </div>
   )
 }

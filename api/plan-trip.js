@@ -11,6 +11,7 @@ const INTERESTS = ['heritage', 'religious', 'food', 'scenic']
 const GROUPS = ['solo', 'friends', 'family']
 const BUDGETS = ['low', 'medium', 'high']
 const PLACE_IDS = new Set(places.map((p) => p.id))
+const DAY_OPTIONS = [2, 3, 5]
 
 // ---- Basic per-visitor rate limit (weak on serverless; also enable Vercel Firewall rate limiting) ----
 const hits = new Map()
@@ -29,7 +30,7 @@ function validate(body) {
   if (!body || typeof body !== 'object') return 'Invalid request.'
   if (JSON.stringify(body).length > 1000) return 'Request is too large.'
   const days = Number(body.days)
-  if (!Number.isInteger(days) || days < 1 || days > 3) return 'Days must be 1, 2 or 3.'
+  if (!DAY_OPTIONS.includes(days)) return 'Days must be 2, 3 or 5.'
   if (!Array.isArray(body.interests) || body.interests.length < 1 || body.interests.length > 4) return 'Pick at least one interest.'
   if (!body.interests.every((i) => INTERESTS.includes(i))) return 'Unknown interest.'
   if (!GROUPS.includes(body.group)) return 'Unknown group type.'
@@ -113,7 +114,7 @@ async function callGroq(prompt) {
       model: process.env.LLM_MODEL || 'openai/gpt-oss-20b',
       reasoning_effort: 'low',
       temperature: 0.6,
-      max_completion_tokens: 2000,
+      max_completion_tokens: 4000,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: prompt.system },
