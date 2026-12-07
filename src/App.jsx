@@ -7,6 +7,9 @@ import MapPage from './pages/MapPage.jsx'
 import Planner from './pages/Planner.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
+import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import { RequireAuth } from './auth.jsx'
 
 export default function App() {
   return (
@@ -18,9 +21,11 @@ export default function App() {
           <Route path="/places" element={<Places />} />
           <Route path="/places/:id" element={<PlaceDetail />} />
           <Route path="/map" element={<MapPage />} />
-          <Route path="/planner" element={<Planner />} />
+          <Route path="/planner" element={<RequireAuth><Planner /></RequireAuth>} />
           <Route path="/coming-soon" element={<ComingSoon />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           <Route path="*" element={<p className="text-center py-20">Page not found.</p>} />
         </Routes>
       </main>

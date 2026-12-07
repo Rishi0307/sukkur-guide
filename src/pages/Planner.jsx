@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import MapView from '../components/MapView.jsx'
 import DemoCheckout, { DemoBadge } from '../components/DemoCheckout.jsx'
 import { getPlace, getCategory, navigateUrl } from '../data/places.js'
+import { useAuth } from '../auth.jsx'
 
 const PRICE = 300
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -34,18 +35,20 @@ const store = {
 }
 
 export default function Planner() {
+  const { user } = useAuth()
+  const k = (name) => `${name}_${user.email}` // each account has its own plans and credits
   const [form, setForm] = useState(() =>
-    store.get('ie_form', { days: 2, interests: ['heritage', 'food'], group: 'friends', month: MONTHS[new Date().getMonth()], budget: 'medium' }),
+    store.get(k('ie_form'), { days: 2, interests: ['heritage', 'food'], group: 'friends', month: MONTHS[new Date().getMonth()], budget: 'medium' }),
   )
-  const [credits, setCredits] = useState(() => store.get('ie_credits', 0))
-  const [saved, setSaved] = useState(() => store.get('ie_plan', null)) // { plan, preview, form }
+  const [credits, setCredits] = useState(() => store.get(k('ie_credits'), 0))
+  const [saved, setSaved] = useState(() => store.get(k('ie_plan'), null)) // { plan, preview, form }
   const [stage, setStage] = useState(saved ? 'result' : 'form') // form | paywall | loading | result
   const [checkout, setCheckout] = useState(false)
   const [error, setError] = useState('')
   const [activeDay, setActiveDay] = useState(0)
 
-  useEffect(() => store.set('ie_form', form), [form])
-  useEffect(() => store.set('ie_credits', credits), [credits])
+  useEffect(() => store.set(k('ie_form'), form), [form])
+  useEffect(() => store.set(k('ie_credits'), credits), [credits])
 
   const update = (k, v) => setForm((f) => ({ ...f, [k]: v }))
   const toggleInterest = (k) =>
@@ -69,7 +72,7 @@ export default function Planner() {
       if (!preview) setCredits((c) => Math.max(0, c - 1))
       const next = { plan: data.plan, preview, form }
       setSaved(next)
-      store.set('ie_plan', next)
+      store.set(k('ie_plan'), next)
       setActiveDay(0)
       setStage('result')
     } catch {
@@ -97,7 +100,7 @@ export default function Planner() {
 
   const startOver = () => {
     setSaved(null)
-    store.set('ie_plan', null)
+    store.set(k('ie_plan'), null)
     setStage('form')
   }
 
@@ -108,6 +111,7 @@ export default function Planner() {
   return (
     <div className="max-w-3xl mx-auto">
       <h1 className="text-2xl font-bold text-indus-700">✨ AI Trip Planner</h1>
+      <p className="text-sm text-slate-500">Hi {user.name.split(' ')[0]} 👋</p>
       <p className="text-slate-600 mt-1">Tell us about your trip and get a day-by-day plan using only real Sukkur places.</p>
 
       {error && <p className="mt-4 text-sm bg-red-50 text-red-700 rounded-xl px-4 py-3">{error}</p>}
