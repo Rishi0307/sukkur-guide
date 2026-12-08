@@ -13,7 +13,7 @@ const METHODS = [
 export function DemoBadge() {
   return (
     <p className="text-xs font-semibold text-amber-800 bg-amber-100 rounded-lg px-3 py-2 text-center">
-      Demo mode: no real money is charged
+      
     </p>
   )
 }
