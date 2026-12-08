@@ -233,7 +233,7 @@ export default function Planner() {
         />
       )}
 
-      {checkout && <DemoCheckout price={PRICE} onClose={() => setCheckout(false)} onSuccess={onPaid} />}
+      {checkout && <DemoCheckout price={PRICE} email={user.email} onClose={() => setCheckout(false)} onSuccess={onPaid} />}
     </div>
   )
 }

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 
 // SIMULATED checkout for the class demo. It never takes money and never asks for card or account numbers.
+// Only this account's demo payments go through. Every other account sees "Payment denied".
+const APPROVED_EMAILS = ['exploreindus@gmail.com']
+
 const METHODS = [
   { key: 'jazzcash', label: 'JazzCash (mobile wallet)' },
   { key: 'easypaisa', label: 'Easypaisa (mobile wallet)' },
@@ -15,13 +18,14 @@ export function DemoBadge() {
   )
 }
 
-export default function DemoCheckout({ price, onSuccess, onClose }) {
+export default function DemoCheckout({ price, email, onSuccess, onClose }) {
   const [method, setMethod] = useState('jazzcash')
-  const [stage, setStage] = useState('choose') // choose | processing | done
+  const [stage, setStage] = useState('choose') // choose | processing | done | denied
 
   const pay = () => {
     setStage('processing')
-    setTimeout(() => setStage('done'), 1800)
+    const approved = APPROVED_EMAILS.includes(String(email || '').toLowerCase())
+    setTimeout(() => setStage(approved ? 'done' : 'denied'), 1800)
   }
 
   return (
@@ -61,6 +65,18 @@ export default function DemoCheckout({ price, onSuccess, onClose }) {
           <div className="py-10 text-center">
             <div className="mx-auto w-10 h-10 border-4 border-indus-100 border-t-indus-600 rounded-full animate-spin" />
             <p className="mt-4 font-medium text-slate-700">Processing demo payment…</p>
+          </div>
+        )}
+
+        {stage === 'denied' && (
+          <div className="py-8 text-center">
+            <p className="text-5xl">❌</p>
+            <p className="mt-3 text-lg font-bold text-slate-900">Payment denied</p>
+            <p className="text-sm text-slate-600">Your payment could not be completed. No money was charged.</p>
+            <div className="mt-5 flex gap-2">
+              <button onClick={onClose} className="flex-1 py-3 rounded-xl ring-1 ring-slate-200 font-medium">Close</button>
+              <button onClick={() => setStage('choose')} className="flex-1 py-3 rounded-xl bg-indus-600 text-white font-semibold">Try again</button>
+            </div>
           </div>
         )}
 
